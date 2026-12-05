@@ -1,0 +1,25 @@
+pandas
+numpy
+scikit-learn
+xgboost
+scipy
+
+nltk
+beautifulsoup4
+
+pyyaml
+python-box
+
+joblib
+
+mlflow
+
+flask
+gunicorn
+
+matplotlib
+seaborn
+
+# Development
+pytest
+black
