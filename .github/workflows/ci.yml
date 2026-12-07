@@ -12,11 +12,9 @@ on:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout Repository
         uses: actions/checkout@v4
 
@@ -51,20 +49,26 @@ jobs:
       - name: Verify ML Pipeline Imports
         run: |
           python -c "from fake_job_detector.pipeline.prediction_pipeline import PredictionPipeline; print('ML pipeline imported successfully')"
+        env:
+          PYTHONPATH: ${{ github.workspace }}
 
       - name: Verify FastAPI Application
         run: |
           python -c "from app import app; print('FastAPI application loaded successfully')"
+        env:
+          PYTHONPATH: ${{ github.workspace }}
 
       - name: Verify FastAPI Routes
         run: |
+          python -c "
           from fastapi.testclient import TestClient
           from app import app
 
           client = TestClient(app)
-
-          response = client.get("/")
+          response = client.get('/')
 
           assert response.status_code == 200
-          print("FastAPI homepage test passed")
-        shell: python
+          print('FastAPI homepage test passed')
+          "
+        env:
+          PYTHONPATH: ${{ github.workspace }}
