@@ -33,6 +33,17 @@ jobs:
         run: |
           pip install -r requirements.txt
 
+      - name: Download NLTK Resources
+        run: |
+          python -m nltk.downloader \
+            stopwords \
+            punkt \
+            punkt_tab \
+            averaged_perceptron_tagger \
+            averaged_perceptron_tagger_eng \
+            wordnet \
+            omw-1.4
+
       - name: Install Project
         run: |
           pip install -e .
