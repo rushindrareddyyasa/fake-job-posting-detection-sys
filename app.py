@@ -1,36 +1,61 @@
-from flask import Flask, render_template, request
+
+from fastapi import FastAPI, Form, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 
 from fake_job_detector.pipeline.prediction_pipeline import PredictionPipeline
 
-app = Flask(__name__)
 
+# Initialize FastAPI
+app = FastAPI(
+    title="Fake Job Posting Detection System",
+    description="ML-powered fraudulent job posting detection API",
+    version="1.0.0"
+)
+
+# Initialize templates
+templates = Jinja2Templates(directory="templates")
+
+# Initialize prediction pipeline
 pipeline = PredictionPipeline()
 
 
-@app.route("/", methods=["GET", "POST"])
-def home():
+@app.get("/", response_class=HTMLResponse)
+async def home(request: Request):
 
-    prediction = None
-    confidence = None
-
-    if request.method == "POST":
-        prediction = pipeline.predict(
-            request.form["title"],
-            request.form["company_profile"],
-            request.form["description"],
-            request.form["requirements"],
-            request.form["benefits"]
-        )
-
-    return render_template(
-        "index.html",
-        prediction=prediction,
-        confidence=confidence
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={
+            "prediction": None,
+            "confidence": None
+        }
     )
 
 
-if __name__ == "__main__":
-    app.run(
-        host="0.0.0.0",
-        port=5000
+@app.post("/", response_class=HTMLResponse)
+async def predict_job(
+    request: Request,
+    title: str = Form(""),
+    company_profile: str = Form(""),
+    description: str = Form(""),
+    requirements: str = Form(""),
+    benefits: str = Form("")
+):
+
+    prediction = pipeline.predict(
+        title,
+        company_profile,
+        description,
+        requirements,
+        benefits
+    )
+
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={
+            "prediction": prediction,
+            "confidence": None
+        }
     )

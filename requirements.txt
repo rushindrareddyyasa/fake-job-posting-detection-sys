@@ -14,8 +14,10 @@ joblib
 
 mlflow
 
-flask
-gunicorn
+fastapi
+uvicorn[standard]
+python-multipart
+jinja2
 
 matplotlib
 seaborn
