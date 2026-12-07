@@ -25,3 +25,5 @@ seaborn
 # Development
 pytest
 black
+
+httpx2
