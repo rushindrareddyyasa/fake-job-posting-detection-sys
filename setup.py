@@ -3,7 +3,7 @@ from setuptools import setup, find_packages
 setup(
     name="fake_job_detector",
     version="0.1.0",
-    author="Rusheenddra Basani",
+    author="Rushindra Reddy",
     author_email="",
     description="Production-ready NLP Fake Job Posting Detection System",
     package_dir={"": "src"},
