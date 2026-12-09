@@ -27,3 +27,4 @@ pytest
 black
 
 httpx2
+wordfreq
